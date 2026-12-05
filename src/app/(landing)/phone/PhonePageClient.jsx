@@ -6,7 +6,7 @@ import Image from 'next/image';
 import LogoIcon from '@/shared/ui/logo/Logo';
 import Button from '@/shared/ui/button/Button';
 import axios from 'axios';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { PIXEL, PIXEL_2 } from '@/shared/config/pixel';
 import { loadTikTokPixels } from '@/shared/utils';
 import Quiz from '@/features/quiz/ui/Quiz';
@@ -43,34 +43,40 @@ const questions = [
   },
 ];
 
-const Phone = () => {
-  const [isQuizOpen, setIsQuizOpen] = useState(false);
+function readUtm() {
+  if (typeof window === 'undefined') {
+    return {};
+  }
+  const params = new URLSearchParams(window.location.search);
+  return {
+    utm_source: params.get('utm_source') || '',
+    utm_medium: params.get('utm_medium') || '',
+    utm_content: params.get('utm_content') || '',
+    utm_campaign: params.get('utm_campaign') || '',
+    utm_term: `${params.get('ad') || ''}${params.get('ttclid') || ''}`,
+  };
+}
+
+function PhoneQuizModal({ isOpen, onClose }) {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const params = useSearchParams();
-
-  const utm_source = params.get('utm_source');
-  const utm_medium = params.get('utm_medium');
-  const utm_content = params.get('utm_content');
-  const utm_campaign = params.get('utm_campaign');
-  const ad = params.get('ad');
-  const ttclid = params.get('ttclid');
 
   useEffect(() => {
     loadTikTokPixels([PIXEL.phone, PIXEL_2.phone]);
   }, []);
 
   const handleQuizSubmit = async (data) => {
+    const utm = readUtm();
     setIsLoading(true);
     try {
       const response = await axios.post('/api/quiz', {
         FIELDS: {
           ...data.FIELDS,
-          UTM_SOURCE: utm_source || '',
-          UTM_MEDIUM: utm_medium || '',
-          UTM_CAMPAIGN: utm_campaign || '',
-          UTM_CONTENT: utm_content || '',
-          UTM_TERM: (ad || '') + (ttclid || ''),
+          UTM_SOURCE: utm.utm_source,
+          UTM_MEDIUM: utm.utm_medium,
+          UTM_CAMPAIGN: utm.utm_campaign,
+          UTM_CONTENT: utm.utm_content,
+          UTM_TERM: utm.utm_term,
         },
       });
 
@@ -93,12 +99,23 @@ const Phone = () => {
     }
   };
 
-  const successMessage = (
-    <div>{'Ваши данные успешно отправлены! Мы скоро свяжемся с вами'}</div>
+  return (
+    <Quiz
+      isOpen={isOpen}
+      onClose={onClose}
+      isLoading={isLoading}
+      questions={questions}
+      onSubmit={handleQuizSubmit}
+      successMessage={
+        <div>Ваши данные успешно отправлены! Мы скоро свяжемся с вами</div>
+      }
+      title="Phone"
+    />
   );
-  const closeQuiz = () => {
-    setIsQuizOpen(false);
-  };
+}
+
+const Phone = ({ heading }) => {
+  const [isQuizOpen, setIsQuizOpen] = useState(false);
 
   return (
     <div className={styles.page}>
@@ -109,11 +126,7 @@ const Phone = () => {
           </div>
 
           <div className={styles.intro}>
-            <h1 className={styles.title}>
-              ТЕЛЕФОНЫ В РАССРОЧКУ
-              <br />
-              <span>БЕЗ ПЕРВОГО ВЗНОСА И ПЕРЕПЛАТ!</span>
-            </h1>
+            {heading}
             <p className={styles.description}>
               ... 9 из 10 клиентов получают рассрочку без процентов и первого
               платежа после <br />
@@ -276,14 +289,9 @@ const Phone = () => {
           />
         </div>
       </div>
-      <Quiz
+      <PhoneQuizModal
         isOpen={isQuizOpen}
-        onClose={closeQuiz}
-        isLoading={isLoading}
-        questions={questions}
-        onSubmit={handleQuizSubmit}
-        successMessage={successMessage}
-        title="Phone"
+        onClose={() => setIsQuizOpen(false)}
       />
     </div>
   );

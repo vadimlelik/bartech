@@ -1,4 +1,5 @@
 import PhonePageClient from './PhonePageClient';
+import styles from './phonePage.module.css';
 import { SITE_URL as siteUrl } from '@/shared/config/site-url';
 import { mergeLandingMetadata } from '@/shared/lib/landing-seo';
 
@@ -31,6 +32,16 @@ export const metadata = mergeLandingMetadata('phone', {
   },
 });
 
+function PhoneHeading() {
+  return (
+    <h1 className={styles.title} suppressHydrationWarning>
+      Телефоны в рассрочку
+      <br />
+      <span>без первого взноса и переплат</span>
+    </h1>
+  );
+}
+
 export default function PhonePage() {
-  return <PhonePageClient />;
+  return <PhonePageClient heading={<PhoneHeading />} />;
 }
