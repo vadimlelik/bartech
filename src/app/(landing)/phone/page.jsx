@@ -3,7 +3,7 @@ import styles from './phonePage.module.css';
 import { SITE_URL as siteUrl } from '@/shared/config/site-url';
 import { mergeLandingMetadata } from '@/shared/lib/landing-seo';
 
-const phoneTitle = 'Телефоны в рассрочку в Минске — купить в Технобар';
+const phoneTitle = 'Телефоны и смартфоны в рассрочку в Минске — купить в Технобар';
 const phoneDescription =
   'Телефоны и смартфоны в рассрочку в Минске: Samsung, Apple, Xiaomi. До 12 месяцев, без переплат по акциям. Технобар.';
 

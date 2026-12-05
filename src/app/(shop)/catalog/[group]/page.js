@@ -21,8 +21,13 @@ export async function generateMetadata({ params }) {
     return { title: 'Раздел не найден' };
   }
 
+  const title =
+    slug === 'tv'
+      ? { absolute: 'Купить телевизор в рассрочку в Минске — Технобар' }
+      : `${group.name} в рассрочку`;
+
   return {
-    title: `${group.name} в рассрочку`,
+    title,
     description: `${group.name} в каталоге Texnobar: ${group.categories.map((category) => category.name).join(', ')}. Рассрочка и доставка по Беларуси.`,
     alternates: {
       canonical: `${siteUrl}/catalog/${slug}`,

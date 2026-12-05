@@ -1,6 +1,15 @@
 import ProductCard from '@/entities/product/ui/product-card/ProductCard.module';
 import styles from './page.module.css';
 
+const pageTitle = 'Купить мотоблок в рассрочку в Минске — Технобар';
+const pageDescription =
+  'Мотоблоки Беларус в рассрочку в Минске и по Беларуси. В комплекте плуг и окучник, доставка, без переплат по акциям.';
+
+export const metadata = {
+  title: { absolute: pageTitle },
+  description: pageDescription,
+};
+
 const products = [
   {
     id: 1,

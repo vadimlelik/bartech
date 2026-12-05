@@ -8,6 +8,7 @@ import { findCatalogGroup } from '@/shared/config/catalog-groups';
 import { getStaticCategorySeo } from '@/shared/config/category-static-seo';
 import { categoryPublicPath } from '@/shared/lib/category-path';
 import { productPublicPath } from '@/shared/lib/product-path';
+import { getMonthlyPayment } from '@/entities/product/lib/pricing';
 import { getBusinessSameAs } from '@/shared/config/business-profiles';
 import {
   INSTALLMENT_FAQ_ITEMS,
@@ -252,7 +253,51 @@ export function serializeJsonLd(data) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
+const IPHONE_18_PRO_MAX_ID = '17470';
+
+/** Канонические карточки с позицией 1–10 и не меньше 10 показов за 28 дней. */
+const PAGE_ONE_PRODUCT_IDS = new Set([
+  '17279',
+  '17285',
+  '17289',
+  '17297',
+  '17307',
+  '17308',
+  '17309',
+  '17323',
+  '17330',
+  '17337',
+  '17347',
+  '17352',
+  '17356',
+  '17364',
+  '17366',
+  '17385',
+  '17386',
+  '17420',
+  '17423',
+  '17425',
+  '17429',
+  '17432',
+  '17433',
+  '17435',
+  '17468',
+  '17469',
+  '17470',
+]);
+
+function isIphone18ProMax(product) {
+  return String(product?.id ?? '') === IPHONE_18_PRO_MAX_ID;
+}
+
+function isPageOneProduct(product) {
+  return PAGE_ONE_PRODUCT_IDS.has(String(product?.id ?? ''));
+}
+
 export function getProductPageTitle(product) {
+  if (isIphone18ProMax(product)) {
+    return 'Купить iPhone 18 Pro Max в рассрочку — Технобар';
+  }
   const name = String(product?.name || 'Товар').trim();
   const brand = String(product?.specifications?.brand || '').trim();
   const withBrand =
@@ -263,12 +308,19 @@ export function getProductPageTitle(product) {
 }
 
 export function getProductPageDescription(product) {
+  if (isIphone18ProMax(product)) {
+    return 'Купить iPhone 18 Pro Max в рассрочку от 210 рублей в месяц. Цена 8 290 BYN, без переплат по акциям, доставка по Минску и Беларуси. Технобар.';
+  }
   const name = String(product?.name || 'Товар').trim();
   const full = Number(product?.totalPrice ?? product?.total_price);
   const priceBit =
     Number.isFinite(full) && full > 0 ? ` Цена ${full.toLocaleString('ru-RU')} BYN.` : '';
   const own = String(product?.description || '').replace(/\s+/g, ' ').trim();
-  const lead = `${name} в рассрочку в Минске и по Беларуси.${priceBit} Без переплат по акциям.`;
+  const monthly = isPageOneProduct(product) ? getMonthlyPayment(product) : 0;
+  const lead =
+    monthly > 0
+      ? `${name} в рассрочку от ${monthly.toLocaleString('ru-RU')} рублей в месяц.${priceBit} Без переплат по акциям.`
+      : `${name} в рассрочку в Минске и по Беларуси.${priceBit} Без переплат по акциям.`;
   return clampMeta(own ? `${lead} ${own}` : `${lead} Технобар.`);
 }
 
