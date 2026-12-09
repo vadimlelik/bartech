@@ -67,10 +67,13 @@ const TOP_LINKS = [
 ];
 
 const CITY_PROMPT_KEY = 'city-prompt-seen';
-const BOT_UA = /googlebot|adsbot-google|mediapartners-google|yandex|bingbot|duckduckbot|baiduspider|slurp|facebot|applebot|petalbot|semrushbot|ahrefsbot/i;
+const BOT_UA =
+  /googlebot|adsbot-google|mediapartners-google|yandex|bingbot|duckduckbot|baiduspider|slurp|facebot|applebot|petalbot|semrushbot|ahrefsbot/i;
 
 function hasCityCookie() {
-  return document.cookie.split(';').some((part) => part.trim().startsWith(`${CITY_COOKIE_NAME}=`));
+  return document.cookie
+    .split(';')
+    .some((part) => part.trim().startsWith(`${CITY_COOKIE_NAME}=`));
 }
 
 function rememberCityPrompt() {
@@ -84,7 +87,11 @@ function rememberCityPrompt() {
 const DRAWER_ITEMS = [
   { text: 'Каталог', href: '/catalog', icon: MenuIcon },
   { text: 'Сравнение', href: '/compare', icon: CompareArrowsIcon },
-  { text: 'Оплата и доставка', href: '/payment_delivery', icon: LocalShippingIcon },
+  {
+    text: 'Оплата и доставка',
+    href: '/payment_delivery',
+    icon: LocalShippingIcon,
+  },
   { text: 'Отзывы', href: '/reviews', icon: RateReviewIcon },
   { text: 'Акции', href: '/sales', icon: LocalOfferIcon },
   { text: 'Контакты', href: '/contacts', icon: ContactsIcon },
@@ -119,7 +126,12 @@ function ActionLink({ href, label, icon, count, mounted, compact = false }) {
       </Badge>
       {!compact && (
         <Typography
-          sx={{ display: { xs: 'none', md: 'block' }, fontSize: 12, lineHeight: 1.1, color: '#6B7683' }}
+          sx={{
+            display: { xs: 'none', md: 'block' },
+            fontSize: 12,
+            lineHeight: 1.1,
+            color: '#6B7683',
+          }}
         >
           {label}
         </Typography>
@@ -158,7 +170,9 @@ export default function Header({ catalogGroups = [] }) {
     init,
   } = useAuthStore();
 
-  const popularCategories = catalogGroups.flatMap((group) => group.categories || []).slice(0, 10);
+  const popularCategories = catalogGroups
+    .flatMap((group) => group.categories || [])
+    .slice(0, 10);
   const phone = cityCall(city);
 
   useEffect(() => {
@@ -174,7 +188,10 @@ export default function Header({ catalogGroups = [] }) {
         '--shop-dock',
         media.matches ? 'calc(56px + env(safe-area-inset-bottom))' : '0px'
       );
-      document.documentElement.style.setProperty('--header-offset', media.matches ? '64px' : '128px');
+      document.documentElement.style.setProperty(
+        '--header-offset',
+        media.matches ? '64px' : '128px'
+      );
     };
     apply();
     media.addEventListener('change', apply);
@@ -272,14 +289,16 @@ export default function Header({ catalogGroups = [] }) {
     const next = citySwitchHref(
       slug,
       `${pathname}${window.location.search || ''}`,
-      knownSlugs,
+      knownSlugs
     );
     startRouteProgress(next);
     window.location.assign(next);
   };
 
   const accountLabel =
-    mounted && user ? profile?.full_name || user.email?.split('@')[0] || 'Кабинет' : 'Войти';
+    mounted && user
+      ? profile?.full_name || user.email?.split('@')[0] || 'Кабинет'
+      : 'Войти';
 
   const searchForm = (
     <Box
@@ -328,7 +347,13 @@ export default function Header({ catalogGroups = [] }) {
         width: '100%',
       }}
     >
-      <Box sx={{ display: { xs: 'none', md: 'block' }, bgcolor: '#F3F5F8', borderBottom: '1px solid #E1E5EB' }}>
+      <Box
+        sx={{
+          display: { xs: 'none', md: 'block' },
+          bgcolor: '#F3F5F8',
+          borderBottom: '1px solid #E1E5EB',
+        }}
+      >
         <Box
           sx={{
             maxWidth: 1240,
@@ -362,15 +387,32 @@ export default function Header({ catalogGroups = [] }) {
             }}
           >
             <PlaceIcon sx={{ fontSize: 16, color: '#1D6FE8' }} />
-            <Typography component="span" sx={{ fontSize: 13 }}>{cityLabel}</Typography>
+            <Typography component="span" sx={{ fontSize: 13 }}>
+              {cityLabel}
+            </Typography>
           </Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1, minWidth: 0, overflow: 'auto' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 2,
+              flex: 1,
+              minWidth: 0,
+              overflow: 'auto',
+            }}
+          >
             {TOP_LINKS.map((item) => (
               <Typography
                 key={item.href}
                 component={Link}
                 href={href(item.href)}
-                sx={{ fontSize: 13, color: '#6B7683', textDecoration: 'none', whiteSpace: 'nowrap', '&:hover': { color: '#1D6FE8' } }}
+                sx={{
+                  fontSize: 13,
+                  color: '#6B7683',
+                  textDecoration: 'none',
+                  whiteSpace: 'nowrap',
+                  '&:hover': { color: '#1D6FE8' },
+                }}
               >
                 {item.text}
               </Typography>
@@ -390,7 +432,7 @@ export default function Header({ catalogGroups = [] }) {
                 '&:hover': { color: '#1D6FE8' },
               }}
             >
-              Карты рассрочки
+              Кредитные решения
             </Typography>
           </Box>
           {phone ? (
@@ -398,7 +440,19 @@ export default function Header({ catalogGroups = [] }) {
               component="a"
               href={`tel:${phone.tel}`}
               aria-label={`Позвонить ${phone.display}`}
-              sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexShrink: 0, color: '#1F2933', textDecoration: 'none', fontSize: 13, fontWeight: 700, minHeight: 32, whiteSpace: 'nowrap', cursor: 'pointer' }}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.5,
+                flexShrink: 0,
+                color: '#1F2933',
+                textDecoration: 'none',
+                fontSize: 13,
+                fontWeight: 700,
+                minHeight: 32,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
             >
               <PhoneIcon sx={{ fontSize: 16, color: '#1D6FE8' }} />
               {phone.display}
@@ -409,14 +463,30 @@ export default function Header({ catalogGroups = [] }) {
           {mounted && user ? (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <PersonOutlineIcon sx={{ fontSize: 18 }} />
-              <Typography sx={{ fontSize: 13, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <Typography
+                sx={{
+                  fontSize: 13,
+                  maxWidth: 140,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 {accountLabel}
               </Typography>
               <Box
                 component="button"
                 type="button"
                 onClick={() => signOut(router)}
-                sx={{ color: '#6B7683', background: 'none', border: 0, cursor: 'pointer', font: 'inherit', fontSize: 13, p: 0 }}
+                sx={{
+                  color: '#6B7683',
+                  background: 'none',
+                  border: 0,
+                  cursor: 'pointer',
+                  font: 'inherit',
+                  fontSize: 13,
+                  p: 0,
+                }}
               >
                 Выйти
               </Box>
@@ -425,7 +495,14 @@ export default function Header({ catalogGroups = [] }) {
             <Box
               component={Link}
               href="/auth/login"
-              sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: '#1F2933', textDecoration: 'none', fontSize: 13 }}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.5,
+                color: '#1F2933',
+                textDecoration: 'none',
+                fontSize: 13,
+              }}
             >
               <PersonOutlineIcon sx={{ fontSize: 18 }} />
               Войти
@@ -438,7 +515,11 @@ export default function Header({ catalogGroups = [] }) {
         open={cityDialogOpen}
         cities={cities}
         currentSlug={city?.slug}
-        hint={cityPrompt ? 'Каталог и товары откроются с адресом выбранного города.' : ''}
+        hint={
+          cityPrompt
+            ? 'Каталог и товары откроются с адресом выбранного города.'
+            : ''
+        }
         onClose={closeCityDialog}
         onSelect={switchCity}
       />
@@ -480,7 +561,13 @@ export default function Header({ catalogGroups = [] }) {
             '& img': { width: '100%', height: 'auto' },
           }}
         >
-          <Image src="/logo_techno_bar.svg" alt="Techno Bar" width={168} height={42} priority />
+          <Image
+            src="/logo_techno_bar.svg"
+            alt="Techno Bar"
+            width={168}
+            height={42}
+            priority
+          />
         </Box>
 
         <Button
@@ -490,14 +577,23 @@ export default function Header({ catalogGroups = [] }) {
           aria-controls="shop-catalog-browser"
           onClick={() => setCatalogOpen((open) => !open)}
           variant="contained"
-          sx={{ display: { xs: 'none', md: 'inline-flex' }, flexShrink: 0, px: 2, height: 44 }}
+          sx={{
+            display: { xs: 'none', md: 'inline-flex' },
+            flexShrink: 0,
+            px: 2,
+            height: 44,
+          }}
         >
           Каталог
         </Button>
 
-        <Box sx={{ display: { xs: 'none', md: 'flex' }, flex: 1, minWidth: 0 }}>{searchForm}</Box>
+        <Box sx={{ display: { xs: 'none', md: 'flex' }, flex: 1, minWidth: 0 }}>
+          {searchForm}
+        </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, ml: 'auto' }}>
+        <Box
+          sx={{ display: 'flex', alignItems: 'center', gap: 0.5, ml: 'auto' }}
+        >
           <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
             <ActionLink
               href={href('/compare')}
@@ -539,7 +635,12 @@ export default function Header({ catalogGroups = [] }) {
       </Box>
 
       {popularCategories.length > 0 && (
-        <Box sx={{ display: { xs: 'none', md: 'block' }, borderTop: '1px solid #E1E5EB' }}>
+        <Box
+          sx={{
+            display: { xs: 'none', md: 'block' },
+            borderTop: '1px solid #E1E5EB',
+          }}
+        >
           <Box
             component="nav"
             aria-label="Популярные категории"
@@ -628,7 +729,14 @@ export default function Header({ catalogGroups = [] }) {
           ref={mobileCatalogButtonRef}
           onClick={() => setMobileCatalogOpen(true)}
           aria-label="Каталог"
-          sx={{ flex: 1, flexDirection: 'column', color: '#1F2933', minHeight: 56, fontSize: 11, gap: 0.25 }}
+          sx={{
+            flex: 1,
+            flexDirection: 'column',
+            color: '#1F2933',
+            minHeight: 56,
+            fontSize: 11,
+            gap: 0.25,
+          }}
         >
           <MenuIcon fontSize="small" />
           Каталог
@@ -636,7 +744,14 @@ export default function Header({ catalogGroups = [] }) {
         <Button
           onClick={() => setSearchOpen(true)}
           aria-label="Поиск"
-          sx={{ flex: 1, flexDirection: 'column', color: '#1F2933', minHeight: 56, fontSize: 11, gap: 0.25 }}
+          sx={{
+            flex: 1,
+            flexDirection: 'column',
+            color: '#1F2933',
+            minHeight: 56,
+            fontSize: 11,
+            gap: 0.25,
+          }}
         >
           <SearchIcon fontSize="small" />
           Поиск
@@ -645,8 +760,17 @@ export default function Header({ catalogGroups = [] }) {
           component={phone ? 'a' : 'button'}
           href={phone ? `tel:${phone.tel}` : undefined}
           type={phone ? undefined : 'button'}
-          aria-label={phone ? `Позвонить ${phone.display}` : 'Телефон не указан'}
-          sx={{ flex: 1, flexDirection: 'column', color: '#1F2933', minHeight: 56, fontSize: 11, gap: 0.25 }}
+          aria-label={
+            phone ? `Позвонить ${phone.display}` : 'Телефон не указан'
+          }
+          sx={{
+            flex: 1,
+            flexDirection: 'column',
+            color: '#1F2933',
+            minHeight: 56,
+            fontSize: 11,
+            gap: 0.25,
+          }}
         >
           <PhoneIcon fontSize="small" />
           Позвонить
@@ -662,16 +786,34 @@ export default function Header({ catalogGroups = [] }) {
         }}
         PaperProps={{ sx: { width: 'min(100%, 420px)' } }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 2, py: 1 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            px: 2,
+            py: 1,
+          }}
+        >
           <Typography sx={{ fontWeight: 700 }}>Каталог</Typography>
-          <IconButton aria-label="Закрыть каталог" onClick={() => setMobileCatalogOpen(false)}>
+          <IconButton
+            aria-label="Закрыть каталог"
+            onClick={() => setMobileCatalogOpen(false)}
+          >
             <CloseIcon />
           </IconButton>
         </Box>
-        <CatalogBrowser groups={catalogGroups} onNavigate={() => setMobileCatalogOpen(false)} />
+        <CatalogBrowser
+          groups={catalogGroups}
+          onNavigate={() => setMobileCatalogOpen(false)}
+        />
       </Drawer>
 
-      <Drawer anchor="bottom" open={searchOpen} onClose={() => setSearchOpen(false)}>
+      <Drawer
+        anchor="bottom"
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+      >
         <Box sx={{ p: 2, pb: 'calc(16px + env(safe-area-inset-bottom))' }}>
           <Typography sx={{ fontWeight: 700, mb: 1.5 }}>Поиск</Typography>
           {searchForm}
@@ -680,7 +822,15 @@ export default function Header({ catalogGroups = [] }) {
 
       <Drawer anchor="left" open={mobileMenuOpen} onClose={closeMobileMenu}>
         <Box sx={{ width: 300 }} role="presentation">
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1, py: 1 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              px: 1,
+              py: 1,
+            }}
+          >
             <Button
               startIcon={<PlaceIcon />}
               onClick={() => setCityDialogOpen(true)}
@@ -698,7 +848,11 @@ export default function Header({ catalogGroups = [] }) {
           <List>
             {DRAWER_ITEMS.map((item) => (
               <ListItem key={item.href} disablePadding>
-                <ListItemButton component={Link} href={href(item.href)} onClick={closeMobileMenu}>
+                <ListItemButton
+                  component={Link}
+                  href={href(item.href)}
+                  onClick={closeMobileMenu}
+                >
                   <ListItemIcon>
                     <item.icon />
                   </ListItemIcon>
@@ -711,7 +865,7 @@ export default function Header({ catalogGroups = [] }) {
                 <ListItemIcon>
                   <CreditCardIcon />
                 </ListItemIcon>
-                <ListItemText primary="Карты рассрочки" />
+                <ListItemText primary="Кредитные решения" />
               </ListItemButton>
             </ListItem>
             <Divider />
@@ -739,7 +893,11 @@ export default function Header({ catalogGroups = [] }) {
             )}
             {mounted && !authLoading && !user && (
               <ListItem disablePadding>
-                <ListItemButton component={Link} href="/auth/login" onClick={closeMobileMenu}>
+                <ListItemButton
+                  component={Link}
+                  href="/auth/login"
+                  onClick={closeMobileMenu}
+                >
                   <ListItemIcon>
                     <PersonOutlineIcon />
                   </ListItemIcon>
@@ -750,7 +908,10 @@ export default function Header({ catalogGroups = [] }) {
           </List>
         </Box>
       </Drawer>
-      <CreditCardsModal isOpen={creditModalOpen} onClose={() => setCreditModalOpen(false)} />
+      <CreditCardsModal
+        isOpen={creditModalOpen}
+        onClose={() => setCreditModalOpen(false)}
+      />
     </Box>
   );
 }
