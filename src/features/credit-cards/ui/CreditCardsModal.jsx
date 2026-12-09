@@ -12,7 +12,7 @@ const creditOffers = [
     terms: [13, 18, 24, 36, 48, 60],
     minAmount: 100,
     maxAmount: 20000,
-    rate: 'Импорт: 18,26% | Товары РБ: 17,90%',
+    rate: 'Импорт: 16,94% | Товары РБ: 16,00%',
     headerGradient: 'linear-gradient(135deg, #6BA3D8 0%, #9B7EDE 100%)',
     buttonGradient: 'linear-gradient(135deg, #6BA3D8 0%, #9B7EDE 100%)',
     borderColor: '#6BA3D8',
